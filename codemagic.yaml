@@ -1,0 +1,28 @@
+workflows:
+  android-apk:
+    name: Build Rita Supermarket APK
+    max_build_duration: 60
+
+    environment:
+      flutter: stable
+
+    scripts:
+      - name: Prepare Android project
+        script: |
+          rm -rf android
+          flutter create --platforms=android .
+          python3 tool/apply_android_internet_fix.py
+
+      - name: Get packages
+        script: |
+          flutter clean
+          flutter pub get
+          python3 tool/apply_android_internet_fix.py
+
+      - name: Build APK
+        script: |
+          python3 tool/apply_android_internet_fix.py
+          flutter build apk --release
+
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk

@@ -1,0 +1,33 @@
+name: rita_supermarket_android_final
+description: نسخة سوبر ماركت ريتا مع تعديل خانة المتبقي وربطها بالمدفوع والديون.
+publish_to: "none"
+version: 1.0.0+13
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+  path_provider: ^2.1.4
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  file_picker: 10.3.10
+  excel: ^4.0.6
+  archive: ^3.6.1
+  flutter_zxing: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/rita_logo.jpeg
